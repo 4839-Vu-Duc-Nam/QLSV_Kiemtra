@@ -1,0 +1,44 @@
+﻿@model QLSV.Models.SinhVien
+
+@{
+    ViewData["Title"] = "Sửa sinh viên";
+}
+
+<h2>Sửa thông tin sinh viên</h2>
+
+<form asp-action="Edit" method="post">
+    <input type="hidden" asp-for="MaSV" />
+
+    <div class="form-group">
+        <label asp-for="HoTen"></label>
+        <input asp-for="HoTen" class="form-control" />
+    </div>
+
+    <div class="form-group">
+        <label asp-for="GioiTinh"></label>
+        <input asp-for="GioiTinh" class="form-control" />
+    </div>
+
+    <div class="form-group">
+        <label asp-for="NgaySinh"></label>
+        <input asp-for="NgaySinh" type="date" class="form-control" />
+    </div>
+
+    <div class="form-group">
+        <label asp-for="Hinh"></label>
+        <input asp-for="Hinh" class="form-control" />
+    </div>
+
+    <div class="form-group">
+        <label asp-for="MaNganh"></label>
+        <select asp-for="MaNganh"
+                asp-items="ViewBag.MaNganh"
+                class="form-control">
+        </select>
+    </div>
+
+    <br />
+
+    <button type="submit" class="btn btn-success">Lưu</button>
+    <a asp-action="Index" class="btn btn-secondary">Quay lại</a>
+</form>

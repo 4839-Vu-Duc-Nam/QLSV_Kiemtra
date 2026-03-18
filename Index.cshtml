@@ -1,0 +1,57 @@
+﻿@model IEnumerable<QLSV.Models.SinhVien>
+
+@{
+    ViewData["Title"] = "Danh sách sinh viên";
+}
+
+<h2>Danh sách sinh viên</h2>
+
+<p>
+    <a asp-action="Create" class="btn btn-primary">
+        Thêm sinh viên
+    </a>
+</p>
+
+<table class="table table-bordered">
+    <thead>
+        <tr>
+            <th>Mã SV</th>
+            <th>Họ tên</th>
+            <th>Giới tính</th>
+            <th>Ngày sinh</th>
+            <th>Hình</th>
+            <th>Ngành</th>
+            <th>Chức năng</th>
+        </tr>
+    </thead>
+
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>@item.MaSV</td>
+                <td>@item.HoTen</td>
+                <td>@item.GioiTinh</td>
+                <td>@item.NgaySinh.ToShortDateString()</td>
+                <td>
+                    <img src="@item.Hinh" width="100" />
+                </td>
+                <td>@item.NganhHoc?.TenNganh</td>
+
+                <td>
+                    <a asp-action="Details"
+                       asp-route-id="@item.MaSV"
+                       class="btn btn-info btn-sm">Chi tiết</a>
+
+                    <a asp-action="Edit"
+                       asp-route-id="@item.MaSV"
+                       class="btn btn-warning btn-sm">Sửa</a>
+
+                    <a asp-action="Delete"
+                       asp-route-id="@item.MaSV"
+                       class="btn btn-danger btn-sm">Xóa</a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

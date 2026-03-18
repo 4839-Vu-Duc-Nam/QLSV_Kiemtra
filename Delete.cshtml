@@ -1,0 +1,35 @@
+﻿@model QLSV.Models.SinhVien
+
+@{
+    ViewData["Title"] = "Xóa sinh viên";
+}
+
+<h2>Xóa sinh viên</h2>
+
+<h4>Bạn có chắc muốn xóa sinh viên này?</h4>
+
+<hr />
+
+<dl class="row">
+    <dt class="col-sm-2">Mã SV</dt>
+    <dd class="col-sm-10">@Model.MaSV</dd>
+
+    <dt class="col-sm-2">Họ tên</dt>
+    <dd class="col-sm-10">@Model.HoTen</dd>
+
+    <dt class="col-sm-2">Giới tính</dt>
+    <dd class="col-sm-10">@Model.GioiTinh</dd>
+
+    <dt class="col-sm-2">Ngày sinh</dt>
+    <dd class="col-sm-10">@Model.NgaySinh.ToShortDateString()</dd>
+
+    <dt class="col-sm-2">Ngành</dt>
+    <dd class="col-sm-10">@Model.NganhHoc?.TenNganh</dd>
+</dl>
+
+<form asp-action="Delete" method="post">
+    <input type="hidden" asp-for="MaSV" />
+
+    <button type="submit" class="btn btn-danger">Xóa</button>
+    <a asp-action="Index" class="btn btn-secondary">Hủy</a>
+</form>
